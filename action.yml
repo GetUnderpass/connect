@@ -1,0 +1,35 @@
+name: Underpass connect
+description: Connect a job to your Underpass network to deploy and test, with no secret stored in GitHub.
+author: Underpass
+branding:
+  icon: shield
+  color: orange
+
+inputs:
+  trust:
+    description: The trusted workflow's ID (wf_…), from the dashboard under Keys → GitHub Actions. Not a secret.
+    required: true
+  server:
+    description: Your coordination server, if you run your own.
+    default: https://coord.getunderpass.com
+  audience:
+    description: The audience the job's GitHub identity token is for, if your server uses another.
+    default: underpass
+  hostname:
+    description: The machine's name in the network (default gh-<repository>-<run ID>).
+    required: false
+  download:
+    description: Where the client is downloaded from (default <server>/download/latest).
+    required: false
+
+outputs:
+  ip:
+    description: The job's address in the network.
+  name:
+    description: The job's full name in the network (MagicDNS).
+
+runs:
+  using: node24
+  main: main.js
+  post: post.js
+  post-if: always()
